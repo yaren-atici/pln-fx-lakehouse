@@ -1,4 +1,4 @@
-"""Export the gold tables as JSON files for the website."""
+"""Export the gold tables for the website (JSON) and for Power BI (Parquet)."""
 
 import json
 
@@ -74,3 +74,20 @@ def export_for_website():
     save("monthly", monthly)
     save("gold", gold)
     return WEB_DATA_DIR
+
+
+POWERBI_DATA_DIR = config.PROJECT_ROOT / "powerbi" / "data"
+
+# Parquet keeps the column types, so Power BI reads decimals and dates correctly
+# no matter which language Windows is set to
+POWERBI_TABLES = ["dim_currency", "dim_date", "fct_fx_rates_daily", "fct_gold_daily", "mart_fx_monthly"]
+
+
+def export_for_powerbi():
+    POWERBI_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect(str(config.WAREHOUSE_PATH), read_only=True)
+    for table in POWERBI_TABLES:
+        path = (POWERBI_DATA_DIR / f"{table}.parquet").as_posix()
+        con.execute(f"copy (select * from marts.{table}) to '{path}' (format parquet)")
+    con.close()
+    return POWERBI_DATA_DIR

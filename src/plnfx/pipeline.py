@@ -5,7 +5,7 @@
     plnfx silver    rebuild silver tables and run checks
     plnfx transform run dbt
     plnfx report    write the weekly summary
-    plnfx export    write JSON files for the website
+    plnfx export    write data files for the website and Power BI
     plnfx demo      run everything on sample data (no internet needed)
 """
 
@@ -98,8 +98,9 @@ def main():
         ingest(*get_date_range(args.start, args.end))
         build_silver_and_check()
         run_dbt()
-        from plnfx.export import export_for_website
+        from plnfx.export import export_for_powerbi, export_for_website
         export_for_website()
+        export_for_powerbi()
     elif args.command == "ingest":
         ingest(*get_date_range(args.start, args.end))
     elif args.command == "silver":
@@ -110,8 +111,9 @@ def main():
         from plnfx.report import write_report
         log.info("report saved to %s", write_report())
     elif args.command == "export":
-        from plnfx.export import export_for_website
+        from plnfx.export import export_for_powerbi, export_for_website
         log.info("website data saved to %s", export_for_website())
+        log.info("power bi data saved to %s", export_for_powerbi())
     elif args.command == "demo":
         end = date.today()
         days = sample_data.create_sample_data(config.BRONZE_DIR, end - timedelta(days=args.days), end)

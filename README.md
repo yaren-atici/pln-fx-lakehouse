@@ -24,6 +24,16 @@ Full page screenshot: [docs/website.png](docs/website.png)
   heatmap, month-by-month table, sortable list of all NBP currencies and a gold chart, with light and dark mode
 - Also has a small Streamlit dashboard for quick checks and a weekly markdown summary
 
+## Power BI report
+
+The gold tables are also exported as Parquet (`plnfx export`) and loaded into a Power BI report
+(`powerbi/pln_fx_report.pbix`) with a star schema, a marked date table and DAX measures
+(latest rate, change in selected period, year-over-year change, average volatility).
+
+| Overview | Volatility and gold |
+|---|---|
+| ![Power BI overview](docs/powerbi_overview.png) | ![Power BI volatility](docs/powerbi_volatility.png) |
+
 ## Data model
 
 | Model | Grain | Contents |
@@ -37,7 +47,7 @@ Full page screenshot: [docs/website.png](docs/website.png)
 
 ## Tech stack
 
-Python (requests, pandas), DuckDB, Parquet, dbt, pytest, ruff, Next.js, TypeScript, Tailwind CSS, Recharts, Streamlit, GitHub Actions, Airflow, Docker
+Python (requests, pandas), DuckDB, Parquet, dbt, Power BI (DAX), pytest, ruff, Next.js, TypeScript, Tailwind CSS, Recharts, Streamlit, GitHub Actions, Airflow, Docker
 
 ## Testing
 
@@ -48,8 +58,9 @@ Python (requests, pandas), DuckDB, Parquet, dbt, pytest, ruff, Next.js, TypeScri
 ## Project structure
 
 ```
-src/plnfx/        ingestion, bronze, silver, quality checks, JSON export, CLI
+src/plnfx/        ingestion, bronze, silver, quality checks, exports, CLI
 web/              Next.js website (reads web/data/*.json)
+powerbi/          Power BI report and theme
 dbt/              staging and mart models, SQL tests
 dashboard/        Streamlit dashboard
 orchestration/    Airflow DAG (weekdays after NBP publishes)
@@ -60,6 +71,5 @@ tests/            pytest suite
 
 - Add GUS data (inflation, wages) to compare FX moves with real purchasing power
 - Move the silver and gold layers to Databricks (PySpark, Delta)
-- Power BI report on top of the marts
 
 Data source: [NBP Web API](https://api.nbp.pl)
