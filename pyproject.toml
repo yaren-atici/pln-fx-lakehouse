@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pln-fx-lakehouse"
+version = "0.1.0"
+description = "Data pipeline for NBP exchange rates and gold prices (Python, dbt, DuckDB)."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Yaren Atıcı" }]
+dependencies = [
+    "requests>=2.31",
+    "pandas>=2.1",
+    "pyarrow>=15",
+    "duckdb>=1.0",
+    "dbt-duckdb>=1.8",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.35", "plotly>=5.20"]
+dev = ["pytest>=8", "responses>=0.25", "ruff>=0.5"]
+
+[project.scripts]
+plnfx = "plnfx.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

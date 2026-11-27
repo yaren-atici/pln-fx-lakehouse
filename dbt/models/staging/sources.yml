@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: silver
+    description: Parquet files created by the Python silver step
+    meta:
+      external_location: "{{ env_var('PLNFX_DATA_DIR', '../data') }}/silver/{name}.parquet"
+    tables:
+      - name: fx_rates
+        description: NBP table A mid rates (PLN for 1 unit of a foreign currency)
+      - name: gold_prices
+        description: NBP gold price in PLN for 1 gram

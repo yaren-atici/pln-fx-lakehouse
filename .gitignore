@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+
+# generated data and dbt artifacts
+data/*
+!data/.gitkeep
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+dbt/.user.yml

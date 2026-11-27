@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_fx_rates
+    columns:
+      - name: rate_date
+        data_tests: [not_null]
+      - name: currency_code
+        data_tests: [not_null]
+      - name: mid_rate_pln
+        data_tests: [not_null]
+
+  - name: stg_gold_prices
+    columns:
+      - name: price_date
+        data_tests: [not_null, unique]
+      - name: gold_price_pln_per_g
+        data_tests: [not_null]
