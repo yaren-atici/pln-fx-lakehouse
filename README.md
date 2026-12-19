@@ -1,5 +1,7 @@
 # PLN FX Lakehouse
 
+[![CI](https://github.com/yaren-atici/pln-fx-lakehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/yaren-atici/pln-fx-lakehouse/actions/workflows/ci.yml)
+
 A data pipeline that tracks the Polish zloty using official exchange rates and gold prices from the National Bank
 of Poland (NBP). I built it to practise data engineering end to end: ingestion, layered storage, data quality,
 dbt modelling, testing and a website on top.
