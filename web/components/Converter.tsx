@@ -24,7 +24,7 @@ export default function Converter() {
           What is the złoty worth today?
         </h1>
         <p className="mt-5 max-w-md text-lg text-mist">
-          Official mid rates from the National Bank of Poland, updated every working day.
+          Official mid rates from the National Bank of Poland. I refresh the data by hand, so check the date at the top.
         </p>
 
         <div className="mt-10 rounded-2xl border border-paper-line bg-paper-raised p-5 md:p-7 dark:border-ink-line dark:bg-ink-raised">
