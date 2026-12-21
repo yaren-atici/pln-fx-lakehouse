@@ -38,7 +38,7 @@ export default function Home() {
             <a href="https://api.nbp.pl" className="underline underline-offset-4 hover:text-ink dark:hover:text-paper">
               NBP Web API
             </a>
-            , updated after NBP publishes table A on working days.
+            , refreshed by hand.
           </p>
           <p>
             Built by Yaren Atıcı.{" "}
